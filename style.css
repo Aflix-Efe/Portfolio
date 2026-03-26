@@ -1,0 +1,551 @@
+/* Reset styles */
+/* This resets default margins, padding, and box-sizing for all elements to ensure consistent styling. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CSS variables */
+/* These are custom properties used throughout the stylesheet for colors and other values. */
+:root {
+  --wheat: #d9bf91;
+  --black: #232323;
+  --grey: #4650da;
+  --white: #F5F5F5;
+  --primary-color: #cb4309;
+}
+
+/* Global styles */
+/* These apply to the entire document, setting overflow and hiding personal text by default. */
+html,
+body {
+  overflow: hidden;
+}
+
+.container .box .personal p {
+  display: none;
+}
+
+/* Navigation bar styles */
+/* Styles for the main navigation bar, including background, positioning, and list layout. */
+nav {
+  background-color: var(--white);
+  position: relative;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  padding: 0.6em;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-size: 1.2em;
+  color: var(--grey);
+  transition-duration: 0.5s;
+}
+
+nav ul li a::after {
+  content: "";
+  position: relative;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.2em;
+  background-color: var(--black);
+  transform: scaleX(0);
+  transition-duration: 0.4s;
+  display: block;
+}
+
+nav ul li a:hover::after {
+  transform: scaleX(1);
+}
+
+nav ul li a:hover {
+  color: var(--black);
+
+}
+
+/* Hamburger button styles */
+/* Styles for the mobile hamburger menu button, hidden by default. */
+nav .click {
+  width: 3em;
+  height: 3em;
+  background-color: transparent;
+  display: none;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  border-radius: 10px;
+}
+
+nav .click span {
+  width: 50%;
+  height: 5px;
+  background-color: var(--grey);
+}
+
+#project {
+  height: 100vh;
+  background-image: url(desktop2.png);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+#report {
+  height: 100vh;
+  background-image: url(mobile.webp);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+
+}
+
+#report .container {
+  background-image: none;
+  width: 50%;
+  background-color: white;
+  display: flex;
+  height: 100%;
+  justify-content: start;
+  align-items: start;
+  padding: 20px;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+#report .container .review {
+  font-size: 14px;
+  color: #210e0e;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Image gallery styles */
+/* These styles create a flexible grid for displaying images in rows. */
+.validator {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+/* Individual image item styles */
+/* Each image item takes up half the width minus gap, centered with text below. */
+.proof {
+  flex: 0 0 calc(50% - 5px);
+  text-align: center;
+  margin-bottom: 5px;
+
+}
+
+.proof img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+
+}
+
+.proof p {
+  font-size: 15px;
+  color: #210e0e;
+}
+
+/* Project card styles */
+/* Styles for the project section cards. */
+#project .card {
+  width: 40%;
+
+}
+
+#project .card .item img {
+  width: 70%;
+  display: block;
+  margin: auto;
+  transition-duration: 1s;
+}
+
+#project .card .item:hover {
+  transform: translateY(-10px);
+}
+
+#project .card .item:hover img {
+  box-shadow: rgba(166, 32, 117, 0.4) 5px 5px, rgba(240, 46, 170, 0.3) 10px 10px, rgba(240, 46, 170, 0.2) 15px 15px, rgba(240, 46, 170, 0.1) 20px 20px, rgba(240, 46, 170, 0.05) 25px 25px;
+
+}
+
+#project .card .item {
+  transition-duration: 1s;
+}
+
+/* Contact section styles */
+/* Styles for the contact page background and layout. */
+#Contact {
+  height: 100vh;
+  background-color: rgba(21, 21, 21, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Temporary background image styles */
+/* Styles for a temporary background image. */
+.temp {
+  background-image: url(contactpage.webp);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Contact form styles */
+/* Styles for the contact form layout and elements. */
+#Contact form {
+
+  width: 60%;
+  margin: auto;
+}
+
+#Contact form .card {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+}
+
+#Contact form .card .in {
+  width: 100%;
+
+}
+
+#Contact form .card .in .item .insert {
+  width: 100%;
+  padding: 5px;
+  display: block;
+  margin: auto;
+  border: 1px solid var(--primary-color);
+  border-radius: 10px;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: rgba(21, 21, 21, 0.9);
+  color: white;
+
+}
+
+#Contact form .card .in .item .insert::placeholder {
+  color: white;
+  opacity: 1;
+}
+
+#Contact form .card .in .item textarea {
+  width: 300px;
+  height: 180px;
+  resize: none;
+}
+
+#Contact form button {
+
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 10px;
+  margin-top: 5px;
+  padding: 10px;
+  display: block;
+  width: fit-content;
+  transition-duration: 1s;
+  background-color: rgba(21, 21, 21, 0.9);
+}
+
+#Contact form button:hover {
+  background-color: var(--primary-color);
+  color: white;
+  cursor: pointer;
+
+}
+
+/* Main container styles */
+/* Styles for the main content container. */
+.container {
+  width: 100%;
+  height: 100vh;
+  background: #232323;
+  background-image: url(desktop.png);
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: start;
+  align-items: start;
+}
+
+/* Box styles */
+/* Styles for the content box inside the container. */
+.container .box {
+  width: 20em;
+  height: 20ex;
+  margin-left: 7em;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* Title styles */
+/* Styles for the title section with animations. */
+.container .box .title {
+  width: 100%;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.container .box .title .block {
+  width: 0%;
+  height: 100%;
+  background: var(--grey);
+  position: absolute;
+  animation: mainBlock 2s cubic-bezier(.74, .06, .4, .92) forwards;
+}
+
+.container .box .title h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 3em;
+  color: #fff;
+
+  display: flex;
+  align-items: baseline;
+  position: relative;
+
+  opacity: 0;
+  animation: mainFadeIn 2s forwards;
+  animation-delay: 1.6s;
+}
+
+.container .box .title h1 span {
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+
+  position: absolute;
+  bottom: 13px;
+  right: -12px;
+
+  background: var(--grey);
+  animation: popIn 0.8s cubic-bezier(.74, .06, .4, .92) forwards;
+  animation-delay: 2s;
+}
+
+/* Role styles */
+/* Styles for the role section with animations. */
+.container .box .role {
+  width: 100%;
+  height: 30px;
+  margin-top: -10px;
+
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.container .box .role .block {
+  width: 0%;
+  height: 100%;
+  background: #e91e63;
+  position: absolute;
+
+  animation: secBlock 2s cubic-bezier(.74, .06, .4, .92) forwards;
+  animation-delay: 2s;
+}
+
+.container .box .role p {
+  font-family: 'Lato';
+  font-size: 1em;
+  font-weight: 400;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #ffffff;
+
+  opacity: 0;
+  animation: secFadeIn 2s forwards;
+  animation-delay: 3.2s;
+}
+
+/* Footer styles */
+/* Styles for the footer with animations and hover effects. */
+footer {
+  width: 350px;
+  height: 80px;
+
+  position: absolute;
+  right: 0;
+  bottom: -80px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: var(--grey);
+  color: #232323;
+
+  border-radius: 15px;
+  border-bottom-right-radius: 0;
+
+  animation: top 0.8s forwards;
+  animation-delay: 4s;
+
+  transition: 2s;
+}
+
+footer span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 1.5em;
+  font-family: 'Poppins';
+}
+
+footer span i {
+  margin-right: 25px;
+  font-size: 22px;
+
+  opacity: 0;
+  animation: icon 2s forwards;
+  animation-delay: 4s;
+}
+
+footer:hover {
+  background-color: transparent;
+  color: var(--white);
+  font-size: 2em;
+}
+
+/* Iframe styles */
+/* Styles for embedded iframes, like videos. */
+iframe {
+  width: 70%;
+  height: 70%;
+  margin: auto;
+}
+
+/* Animation keyframes */
+/* Keyframe animations for various effects throughout the page. */
+/* I took these keyframes from a template from a website that was provided by the instructor */
+@keyframes mainBlock {
+  0% {
+    width: 0%;
+    left: 0;
+  }
+
+  50% {
+    width: 100%;
+    left: 0;
+  }
+
+  100% {
+    width: 0;
+    left: 100%;
+  }
+}
+
+@keyframes secBlock {
+  0% {
+    width: 0%;
+    left: 0;
+  }
+
+  50% {
+    width: 100%;
+    left: 0;
+  }
+
+  100% {
+    width: 0;
+    left: 100%;
+  }
+}
+
+@keyframes mainFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes secFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.5;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+
+  50% {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+    bottom: 45px;
+  }
+
+  100% {
+    width: 7px;
+    height: 7px;
+    bottom: 13px;
+  }
+}
+
+@keyframes top {
+  from {
+    opacity: 0;
+    bottom: -80px;
+  }
+
+  to {
+    opacity: 1;
+    bottom: 0;
+  }
+}
+
+@keyframes icon {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+
+  100% {
+    opacity: 1;
+  }
+}

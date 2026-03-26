@@ -1,0 +1,157 @@
+/* Responsive styles */
+/* These styles apply to smaller screens with a max width of 1300px to make the layout more mobile friendly. */
+
+@media (max-width: 1300px) {
+
+    /* Adjusts the position of personal text in the container for mobile screens, centering it. */
+
+    .container .box .personal p {
+        position: relative;
+        top: 150%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        text-align: center;
+        color: white;
+        display: block;
+    }
+
+    /* Modifies the container to take up full width and height for mobile devices. */
+    .container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background: #232323;
+        background-image: url(mobile.webp);
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: start;
+    }
+
+/* Adjusts the layout of the wrap section by adding padding for mobile screens. */
+    .container #wrap {
+        padding-top: 100px;
+        padding-inline: 60px;
+    }
+
+    /* Stacks content inside the box vertically and takes full width on smaller screens. */
+    .container .box {
+        margin-left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container #wrap .box .title {
+        margin-bottom: 10px;
+    }
+
+    /* Modifies the title size to make it more suitable for mobile devices. */
+    .container #wrap .box .title h1 {
+        font-size: 2em;
+    }
+
+/* Shrinks the navbar and adds flex for a mobile-friendly design. */
+    nav {
+        display: flex;
+        justify-content: start;
+        padding: 5px;
+    }
+
+/* Enables the hamburger menu and sets its display for mobile. */
+    nav .click {
+        display: flex;
+    }
+
+    /* Adjusts the positioning of the navigation list for mobile, with a smooth transition. */
+    nav .list {
+        position: absolute;
+        top: 110%;
+        left: 50%;
+        width: 80%;
+        transform: translate(-50%);
+        height: 0px;
+        overflow: hidden;
+        background-color: #333;
+        transition-duration: 2s;
+        border-radius: 10px;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+
+    }
+
+
+    /* When the hamburger button is focused, or the navigation list is hovered or focused, show the full menu */
+    nav .click:focus~.list,
+    nav .list:hover,
+    nav .list:focus-within {
+        height: 250px;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Make the navigation list items stack vertically in a column */
+    nav .list ul {
+        display: flex;
+        flex-direction: column;
+        height: 250px;
+    }
+
+    /* Center the video iframe and remove any padding */
+    iframe {
+        margin: auto;
+        display: block;
+        width: 300px;
+        height: 300px;
+    }
+
+    /* Change the project section to stack items vertically instead of horizontally */
+    #project {
+        flex-direction: column;
+    }
+
+    /* Make project cards take full width on mobile and add space between them */
+    #project .card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    /* Adjust the report container for mobile: remove background image, make it full width, and reduce font size */
+    #report .container {
+        background-image: none;
+        width: 100%;
+        margin: auto;
+        background-color: white;
+        display: flex;
+        height: 100%;
+        justify-content: start;
+        align-items: start;
+        font-size: 0.6em;
+    }
+
+    /* Make the review text smaller and set its color and font for mobile */
+    #report .container .review {
+        font-size: 10px;
+        color: #210e0e;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Keep the image items at half width minus gap, centered, with margin for mobile */
+    .proof {
+        flex: 0 0 calc(50% - 5px);
+        text-align: center;
+        margin-bottom: 5px;
+
+    }
+
+    /* Make the text under images smaller and set its color for mobile */
+    .proof p {
+        font-size: 10px;
+        color: #210e0e;
+        margin-bottom: 5px;
+    }
+
+}
